@@ -29,6 +29,70 @@
 .object{--pose:rotateX(-10deg) rotateY(-20deg) rotateZ(-4deg);--hover:rotateX(-10deg) rotateY(18deg)}
 .object i:nth-child(-n+2){inset:50% 1% 32%;border:8px solid #aa513c;border-radius:18px;transform:translateZ(-4px)}.object b{inset:46% 15% 5%;border-radius:12% 12% 25% 25%;background:linear-gradient(94deg,#8a3023,#ed8452 30%,#ce5d3c 61%,#8c3028);transform:translateZ(7px);box-shadow:0 8px 16px #92382450}.object i:nth-child(4){inset:34% 13% 48%;border-radius:50%;background:linear-gradient(#ffaf73,#b5482e);transform:translateZ(14px)}.object i:nth-child(5){inset:23% 40% 60%;border-radius:40%;background:#8c3929;transform:translateZ(16px)}.object i:nth-child(n+6){inset:0 47% 74% 39%;border:3px solid var(--accent);border-color:transparent var(--accent) transparent transparent;border-radius:50%;opacity:.58;transform:translateZ(38px)}.object i:last-child{inset:0 33% 72% 54%;transform:translateZ(45px) rotateZ(14deg);opacity:.42}
 
+  /* Fondo editorial de la portada */
+.cover {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  background: #111a25;
+}
+.cover-image,
+.cover::before {
+  position: absolute;
+  inset: 0;
+}
+.cover-image {
+  z-index: -2;
+}
+.cover-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center var(--cover-focus, 52%);
+}
+.cover::before {
+  z-index: -1;
+  content: "";
+  background: linear-gradient(90deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .83) 31%, rgba(6, 12, 22, .40) 60%, rgba(6, 12, 22, .12) 100%);
+}
+.cover .hero {
+  padding-block: clamp(44px, 6vw, 85px);
+}
+.cover .topic,
+.cover .hero p {
+  color: #f0f5fb;
+}
+.cover .cta {
+  color: #101928;
+  background: #fff;
+  border-color: #fff;
+}
+.cover .cta:focus-visible {
+  outline-color: #fff;
+}
+.cover .stage {
+  border-color: rgba(255, 255, 255, .58);
+  background: radial-gradient(ellipse at 48% 45%, color-mix(in srgb, var(--glow) 30%, transparent), transparent 70%), rgba(11, 20, 33, .25);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, .22);
+}
+.cover + .read {
+  margin-top: 16px;
+  border-top: 0;
+}
+@media (max-width: 720px) {
+  .cover-image img {
+    object-position: var(--cover-mobile-focus, 58%) center;
+  }
+  .cover::before {
+    background: linear-gradient(180deg, rgba(6, 12, 22, .94) 0%, rgba(6, 12, 22, .85) 36%, rgba(6, 12, 22, .24) 74%, rgba(6, 12, 22, .42) 100%);
+  }
+  .cover .stage {
+    max-height: 290px;
+  }
+}
+
   </style>
 </head>
 <body>
@@ -39,8 +103,13 @@
       <nav aria-label="Principal"><a href="#lecturas">Lecturas</a><a href="https://huariquealpaso.blogspot.com/">Blog original ↗</a></nav>
     </div>
   </header>
-  <main id="contenido" class="shell">
-    <section class="hero" aria-labelledby="portada">
+  <main id="contenido">
+    <div class="cover" style="--cover-focus:64%;--cover-mobile-focus:67%">
+      <picture class="cover-image" aria-hidden="true">
+        <source media="(max-width: 720px)" srcset="./fondo-movil.webp">
+        <img src="./fondo-escritorio.webp" alt="" width="1440" height="960" fetchpriority="high">
+      </picture>
+    <section class="hero shell" aria-labelledby="portada">
       <div>
         <div class="topic">Rutas gastronómicas</div>
         <h1 id="portada">¿Qué se come por aquí?</h1>
@@ -51,7 +120,8 @@
         <div class="floor"></div><div class="object"><i></i><i></i><b></b><i></i><i></i><i></i><i></i></div>
       </div>
     </section>
-    <section id="lecturas" class="read" aria-labelledby="titulo-lecturas">
+    </div>
+    <section id="lecturas" class="read shell" aria-labelledby="titulo-lecturas">
       <h2 id="titulo-lecturas">Lecturas del blog</h2>
       <div class="cards">
         <article class="card">
@@ -76,7 +146,7 @@
         </article>
       </div>
     </section>
-    <section class="guide" aria-labelledby="titulo-guia">
+    <section class="guide shell" aria-labelledby="titulo-guia">
       <h2 id="titulo-guia">Arma tu próxima parada</h2>
       <p>Elige primero un distrito y luego un plato. Si quieres comparar dos locales, toma nota de la porción, el acompañamiento y la fecha de visita. Así la recomendación tiene contexto.</p>
     </section>
